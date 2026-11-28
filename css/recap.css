@@ -1,27 +1,53 @@
 
-/* ==============================
-   MONTHLY RECAP
-============================== */
+/* =========================================
+   CHAPTER & CO. — MONTHLY RECAP
+========================================= */
 
 .recap-page {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding-bottom: 60px;
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    max-width: none;
+    min-height: 100vh;
+    padding: 55px 5%;
+    background:
+        radial-gradient(circle at 90% 5%, #F0E5F5 0, transparent 25%),
+        radial-gradient(circle at 5% 35%, #F9E8EC 0, transparent 25%),
+        var(--cream);
 }
 
+/* HEADER */
+
 .recap-header {
-    margin-bottom: 30px;
+    position: relative;
+    margin-bottom: 35px;
+}
+
+.recap-header::after {
+    content: "✧";
+    position: absolute;
+    right: 8%;
+    top: 5px;
+    font-size: 55px;
+    color: #D6BBD9;
+    transform: rotate(15deg);
+}
+
+.recap-header h1 {
+    font-size: clamp(36px, 4vw, 52px);
+    font-weight: 600;
+    margin: 5px 0 8px;
+    letter-spacing: -1px;
 }
 
 .recap-header .handwriting {
     font-family: var(--handwriting-font);
-    font-size: 25px;
     color: var(--vintage-rose);
+    font-size: 25px;
 }
 
-.recap-header h1 {
-    font-size: 42px;
-    margin-top: 5px;
+.recap-header p {
+    color: var(--mauve);
+    font-size: 14px;
 }
 
 /* MONTH SELECTOR */
@@ -29,49 +55,59 @@
 .recap-month {
     display: flex;
     align-items: center;
-    gap: 20px;
-    margin-bottom: 30px;
+    gap: 18px;
+    margin: 30px 0 35px;
 }
 
 .recap-month h2 {
     font-size: 25px;
+    min-width: 180px;
+    margin: 0;
 }
 
 .recap-month button {
-    border: none;
-    background: var(--blush);
-    color: var(--brown);
+    width: 42px;
+    height: 42px;
+    border: 1px solid #EAD7DC;
     border-radius: 50%;
-    width: 38px;
-    height: 38px;
+    background: #F8E8E9;
+    color: var(--brown);
     font-size: 20px;
-    transition: 0.2s;
+    transition: 0.25s;
 }
 
 .recap-month button:hover {
-    background: var(--rose);
-    transform: scale(1.08);
+    background: #E8BFC8;
+    transform: translateY(-3px);
 }
 
 /* STATISTICS */
 
 .recap-stats {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 18px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
     margin-bottom: 35px;
 }
 
 .recap-stat-card {
-    padding: 25px 20px;
-    border-radius: 20px;
-    background: white;
-    box-shadow: 0 5px 18px rgba(96, 67, 74, 0.06);
-    border: 1px solid #F1E4E6;
+    position: relative;
+    min-height: 175px;
+    padding: 25px;
+    border: 1px solid rgba(255,255,255,0.8);
+    border-radius: 24px 24px 24px 8px;
+    box-shadow: 0 8px 25px rgba(96, 67, 74, 0.07);
+    overflow: hidden;
+    transition: 0.25s ease;
+}
+
+.recap-stat-card:hover {
+    transform: translateY(-5px) rotate(-0.5deg);
+    box-shadow: 0 13px 30px rgba(96, 67, 74, 0.11);
 }
 
 .recap-stat-card:nth-child(1) {
-    background: #F8E8E9;
+    background: #F7DFE5;
 }
 
 .recap-stat-card:nth-child(2) {
@@ -83,194 +119,269 @@
 }
 
 .recap-stat-card:nth-child(4) {
-    background: #D9E8E2;
+    background: #DCEBE4;
+}
+
+.recap-stat-card::after {
+    content: "♡";
+    position: absolute;
+    right: 15px;
+    bottom: -15px;
+    font-family: var(--heading-font);
+    font-size: 75px;
+    color: rgba(255,255,255,0.45);
+}
+
+.recap-stat-card > * {
+    position: relative;
+    z-index: 1;
 }
 
 .recap-stat-card p {
     font-size: 13px;
     color: var(--mauve);
+    margin-top: 12px;
 }
 
 .recap-stat-card h2 {
-    font-size: 34px;
-    margin-top: 8px;
+    font-family: var(--heading-font);
+    font-size: 38px;
+    margin-top: 15px;
 }
 
-/* SECTION CARDS */
+/* SHARED SECTION DESIGN */
 
 .reading-goal-section,
 .favourite-book-section,
 .monthly-reflection,
 .monthly-books-section {
-    background: white;
-    padding: 28px;
-    border-radius: 22px;
-    margin-bottom: 25px;
-    box-shadow: 0 5px 18px rgba(96, 67, 74, 0.05);
+    position: relative;
+    background: rgba(255,255,255,0.82);
+    border: 1px solid #F1E5E7;
+    border-radius: 25px;
+    padding: 32px;
+    margin-bottom: 28px;
+    box-shadow: 0 8px 28px rgba(96, 67, 74, 0.045);
 }
 
-.recap-page h2 {
-    margin-bottom: 18px;
+.recap-page section h2 {
+    font-size: 27px;
+    margin-bottom: 20px;
+}
+
+.recap-page section h2::after {
+    content: " ✧";
+    color: #D5A9B8;
+    font-size: 17px;
 }
 
 /* READING GOAL */
 
+.reading-goal-section {
+    background: linear-gradient(120deg, #FFF 55%, #F8E8ED);
+}
+
 .goal-progress-track {
     width: 100%;
-    height: 14px;
-    background: #F2E8EC;
-    border-radius: 20px;
+    height: 16px;
+    background: #F0E4E9;
+    border-radius: 30px;
     overflow: hidden;
-    margin: 15px 0;
+    margin: 20px 0 12px;
 }
 
 .goal-progress-fill {
     height: 100%;
     width: 0%;
-    background: linear-gradient(90deg, #E8BFC8, #C9B5E2);
-    border-radius: 20px;
-    transition: width 0.4s ease;
+    background: linear-gradient(90deg, #DFAFBE, #BBA6D9, #A9C7DD);
+    border-radius: 30px;
+    transition: width 0.5s ease;
+}
+
+#goalProgressText {
+    color: var(--mauve);
+    font-size: 14px;
 }
 
 #goalPercentage {
-    font-weight: 600;
     color: var(--vintage-rose);
+    font-size: 18px;
+    font-weight: 600;
 }
 
 #editGoalButton,
 #saveReflection {
     border: none;
-    background: var(--blush);
+    border-radius: 30px;
+    padding: 12px 22px;
+    background: #F2DDE4;
     color: var(--brown);
-    padding: 11px 20px;
-    border-radius: 12px;
-    margin-top: 12px;
-    transition: 0.2s;
+    font-size: 13px;
+    font-weight: 500;
+    margin-top: 15px;
+    transition: 0.25s;
 }
 
 #editGoalButton:hover,
 #saveReflection:hover {
-    background: var(--rose);
+    background: #E8BFC8;
     transform: translateY(-2px);
 }
 
 /* FAVOURITE BOOK */
 
+.favourite-book-section {
+    background: linear-gradient(120deg, #F4ECF8, #FFF);
+}
+
 .favourite-book {
     display: flex;
     align-items: center;
-    gap: 22px;
+    gap: 25px;
     padding: 15px;
-    background: #FFF9F6;
-    border-radius: 16px;
+    background: rgba(255,255,255,0.8);
+    border-radius: 18px;
 }
 
 .favourite-book img {
-    width: 110px;
-    height: 155px;
+    width: 125px;
+    height: 180px;
     object-fit: contain;
-    border-radius: 8px;
+    border-radius: 9px;
+    box-shadow: 4px 5px 12px rgba(0,0,0,0.12);
+}
+
+.favourite-book h3 {
+    font-size: 24px;
+    margin-bottom: 8px;
 }
 
 .favourite-book p {
     color: var(--mauve);
     font-size: 14px;
+    margin-top: 7px;
 }
 
-/* MONTHLY REFLECTION */
+/* REFLECTION */
+
+.monthly-reflection {
+    background: linear-gradient(120deg, #F0F5FA, #FFF);
+}
 
 .monthly-reflection textarea {
     width: 100%;
-    min-height: 140px;
-    resize: vertical;
-    border: 1px solid #E8D5DC;
-    border-radius: 14px;
-    padding: 15px;
-    font-family: var(--body-font);
-    font-size: 14px;
-    color: var(--brown);
-    background: #FFFCFA;
+    min-height: 155px;
+    padding: 20px;
+    border: 1px solid #DFE5EC;
+    border-radius: 15px;
     outline: none;
+    resize: vertical;
+    background-color: #FFFEFC;
+    color: var(--brown);
+    font-family: var(--handwriting-font);
+    font-size: 21px;
+    line-height: 1.6;
 }
 
 .monthly-reflection textarea:focus {
-    border-color: var(--vintage-rose);
+    border-color: #B7C9DE;
+    box-shadow: 0 0 0 3px rgba(183,201,222,0.2);
 }
 
-/* BOOKS READ THIS MONTH */
+/* MONTHLY BOOKS */
+
+.monthly-books-section {
+    background: linear-gradient(120deg, #FFF, #F9EDF0);
+}
 
 .monthly-books-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(140px, 170px));
-    gap: 20px;
+    grid-template-columns: repeat(auto-fill, minmax(145px, 170px));
+    gap: 24px;
 }
 
 .monthly-book-card {
-    background: #FFF9F6;
     padding: 12px;
-    border-radius: 15px;
+    border-radius: 17px;
+    background: #FFF9F6;
+    border: 1px solid #F1E4E6;
     text-align: center;
+    transition: 0.25s ease;
+}
+
+.monthly-book-card:hover {
+    transform: translateY(-6px) rotate(1deg);
+    box-shadow: 0 10px 20px rgba(96,67,74,0.1);
 }
 
 .monthly-book-card img {
     width: 100%;
-    height: 190px;
+    height: 195px;
     object-fit: contain;
-    border-radius: 8px;
+    border-radius: 9px;
 }
 
 .monthly-book-card h3 {
-    font-size: 17px;
-    margin-top: 10px;
+    font-size: 18px;
+    margin-top: 12px;
 }
 
 .monthly-book-card p {
-    font-size: 12px;
     color: var(--mauve);
-    margin-top: 5px;
+    font-size: 12px;
+    margin-top: 7px;
 }
 
 .recap-empty-message {
     color: var(--mauve);
     font-size: 14px;
-    line-height: 1.7;
+    line-height: 1.8;
 }
 
 /* RESPONSIVE */
 
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
     .recap-stats {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
-@media (max-width: 600px) {
-    main {
+@media (max-width: 700px) {
+    .recap-page {
         margin-left: 0;
-        padding: 25px 18px;
+        width: 100%;
+        padding: 30px 20px;
     }
 
     .recap-header h1 {
-        font-size: 34px;
+        font-size: 36px;
+    }
+
+    .recap-header::after {
+        display: none;
     }
 
     .recap-stats {
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
+        gap: 12px;
     }
 
     .recap-stat-card {
-        padding: 18px 14px;
+        min-height: 145px;
+        padding: 18px;
     }
 
     .recap-stat-card h2 {
-        font-size: 27px;
+        font-size: 30px;
     }
 
     .reading-goal-section,
     .favourite-book-section,
     .monthly-reflection,
     .monthly-books-section {
-        padding: 20px;
+        padding: 22px;
+    }
+
+    .monthly-books-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }

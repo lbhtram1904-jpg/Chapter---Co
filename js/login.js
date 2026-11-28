@@ -1,15 +1,23 @@
+import { auth, signInWithEmailAndPassword } from "./firebase.js";
 
-const signupForm = document.getElementById("login");
+const loginForm = document.getElementById("login");
 
-signupForm.addEventListener("submit", function(event) {
-    event.preventDefault();
+if (loginForm) {
+    loginForm.addEventListener("submit", async function(event) {
+        event.preventDefault();
 
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
-    if (password.length < 8) {
-        alert("Your password must be at least 8 characters!");
-        return;
-    }
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
 
-    alert("Your form is working! ♡");
-});
+        try {
+            await signInWithEmailAndPassword(auth, email, password);
+
+            // Login successful!
+            window.location.href = "index.html";
+
+        } catch (error) {
+            console.error("Login error:", error);
+            alert("Login failed. Please check your email and password.");
+        }
+    });
+}
