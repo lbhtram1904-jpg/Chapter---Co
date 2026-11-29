@@ -73,36 +73,45 @@ onAuthStateChanged(auth, (user) => {
 
     // UPDATE READING PROGRESS
 
+    // Keep the progress for this signed-in user in LocalStorage.
+    const progressStorageKey = userStorageKey("chapterReadingProgress");
+    const totalPages = 500; // Matches the sample book shown on the homepage.
+    const currentPageInput = document.getElementById("currentPageInput");
+    const progressText = document.getElementById("progressText");
+    const progressFill = document.querySelector(".progress-fill");
+    const progressPercentage = document.getElementById("progressPercentage");
     const updateButton = document.getElementById("updateProgressBtn");
 
-    if (updateButton) {
+    function renderReadingProgress(page) {
+        const percentage = Math.round((page / totalPages) * 100);
+
+        if (currentPageInput) currentPageInput.value = page;
+        if (progressText) progressText.textContent = `Page ${page} of ${totalPages}`;
+        if (progressFill) progressFill.style.width = percentage + "%";
+        if (progressPercentage) progressPercentage.textContent = percentage + "% completed";
+    }
+
+    if (currentPageInput && progressText && progressFill && updateButton) {
+        const savedProgress = Number(localStorage.getItem(progressStorageKey));
+        const initialPage = Number.isInteger(savedProgress) &&
+            savedProgress >= 0 && savedProgress <= totalPages
+            ? savedProgress
+            : Number(currentPageInput.value) || 0;
+
+        renderReadingProgress(initialPage);
 
         updateButton.addEventListener("click", function () {
+            const currentPage = Number(currentPageInput.value);
 
-            const currentPage = Number(
-                document.getElementById("currentPageInput").value
-            );
-
-            const totalPages = 500;
-
-            if (currentPage < 0 || currentPage > totalPages) {
-                alert("Please enter a page between 0 and 500!");
+            if (!Number.isInteger(currentPage) ||
+                currentPage < 0 || currentPage > totalPages) {
+                alert(`Please enter a whole number between 0 and ${totalPages}.`);
                 return;
             }
 
-            const percentage = (currentPage / totalPages) * 100;
-
-            document.getElementById("progressText").textContent =
-                `Page ${currentPage} of ${totalPages}`;
-
-            document.querySelector(".progress-fill").style.width =
-                percentage + "%";
-
-            document.querySelector(".book-info p:last-of-type").textContent =
-                Math.round(percentage) + "% completed";
-
+            localStorage.setItem(progressStorageKey, String(currentPage));
+            renderReadingProgress(currentPage);
         });
-
     }
 
     // HOMEPAGE RECENTLY ADDED BOOKS
