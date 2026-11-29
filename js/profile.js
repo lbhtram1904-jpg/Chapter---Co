@@ -1,4 +1,15 @@
 import { auth, signOut } from "./firebase.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+onAuthStateChanged(auth, (user) => {
+    if (!user) {
+        window.location.href = "login.html";
+        return;
+    }
+
+    // Give this account its own storage keys
+    const userStorageKey = (key) => `${key}_${user.uid}`;
+
 // =========================================
 // CHAPTER & CO. — PROFILE
 // =========================================
@@ -6,15 +17,15 @@ import { auth, signOut } from "./firebase.js";
 // LOAD SAVED DATA
 
 const profileBooks = JSON.parse(
-    localStorage.getItem("chapterBooks")
+    localStorage.getItem(userStorageKey("chapterBooks"))
 ) || [];
 
 const profileQuotes = JSON.parse(
-    localStorage.getItem("chapterQuotes")
+    localStorage.getItem(userStorageKey("chapterQuotes"))
 ) || [];
 
 const savedProfile = JSON.parse(
-    localStorage.getItem("chapterProfile")
+    localStorage.getItem(userStorageKey("chapterProfile"))
 ) || {};
 
 
@@ -107,7 +118,7 @@ if (profileForm) {
         };
 
         localStorage.setItem(
-            "chapterProfile",
+            userStorageKey("chapterProfile"),
             JSON.stringify(updatedProfile)
         );
 
@@ -240,3 +251,5 @@ if (signOutButton) {
         }
     });
 }
+
+});

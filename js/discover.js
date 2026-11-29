@@ -1,3 +1,15 @@
+import { auth } from "./firebase.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+onAuthStateChanged(auth, (user) => {
+    if (!user) {
+        window.location.href = "login.html";
+        return;
+    }
+
+    // Give this account its own storage keys
+    const userStorageKey = (key) => `${key}_${user.uid}`;
+
 
 // CHAPTER & CO. DISCOVER PAGE
 
@@ -93,7 +105,7 @@ function displayBooks(books, container) {
         addButton.addEventListener("click", function() {
 
             const savedBooks = JSON.parse(
-                localStorage.getItem("chapterBooks")
+                localStorage.getItem(userStorageKey("chapterBooks"))
             ) || [];
 
             savedBooks.push({
@@ -105,7 +117,7 @@ function displayBooks(books, container) {
             });
 
             localStorage.setItem(
-                "chapterBooks",
+                userStorageKey("chapterBooks"),
                 JSON.stringify(savedBooks)
             );
 
@@ -347,3 +359,5 @@ async function loadDiscoverSections() {
 // LOAD THE SECTIONS WHEN THE PAGE OPENS
 
 loadDiscoverSections();
+
+});

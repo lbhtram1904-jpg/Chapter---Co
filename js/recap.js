@@ -1,14 +1,26 @@
+import { auth } from "./firebase.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+onAuthStateChanged(auth, (user) => {
+    if (!user) {
+        window.location.href = "login.html";
+        return;
+    }
+
+    // Give this account its own storage keys
+    const userStorageKey = (key) => `${key}_${user.uid}`;
+
 
 // ===================================
 // CHAPTER & CO. — MONTHLY RECAP
 // ===================================
 
 const recapBooks = JSON.parse(
-    localStorage.getItem("chapterBooks")
+    localStorage.getItem(userStorageKey("chapterBooks"))
 ) || [];
 
 const recapQuotes = JSON.parse(
-    localStorage.getItem("chapterQuotes")
+    localStorage.getItem(userStorageKey("chapterQuotes"))
 ) || [];
 
 let selectedMonth = new Date();
@@ -236,7 +248,7 @@ function setupReadingGoal() {
 
     function updateGoal() {
         const monthKey = getMonthKey(selectedMonth);
-        const storageKey = "chapterReadingGoal-" + monthKey;
+        const storageKey = userStorageKey("chapterReadingGoal-" + monthKey);
 
         const readingGoal = Number(
             localStorage.getItem(storageKey)
@@ -278,7 +290,7 @@ function setupReadingGoal() {
         }
 
         const storageKey =
-            "chapterReadingGoal-" + getMonthKey(selectedMonth);
+            userStorageKey("chapterReadingGoal-" + getMonthKey(selectedMonth));
 
         localStorage.setItem(storageKey, newGoal);
         updateGoal();
@@ -302,7 +314,7 @@ function setupReflection() {
 
     function loadReflection() {
         const storageKey =
-            "chapterReflection-" + getMonthKey(selectedMonth);
+            userStorageKey("chapterReflection-" + getMonthKey(selectedMonth));
 
         reflectionInput.value =
             localStorage.getItem(storageKey) || "";
@@ -310,7 +322,7 @@ function setupReflection() {
 
     saveButton.addEventListener("click", function () {
         const storageKey =
-            "chapterReflection-" + getMonthKey(selectedMonth);
+            userStorageKey("chapterReflection-" + getMonthKey(selectedMonth));
 
         localStorage.setItem(
             storageKey,
@@ -374,3 +386,5 @@ setupMonthNavigation(refreshGoal, refreshReflection);
 displayRecapStats();
 displayMonthlyBooks();
 displayFavouriteBook();
+
+});

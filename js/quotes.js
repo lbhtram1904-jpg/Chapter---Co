@@ -1,3 +1,15 @@
+import { auth } from "./firebase.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+onAuthStateChanged(auth, (user) => {
+    if (!user) {
+        window.location.href = "login.html";
+        return;
+    }
+
+    // Give this account its own storage keys
+    const userStorageKey = (key) => `${key}_${user.uid}`;
+
 
 /* =================================
    CHAPTER & CO. — QUOTES FUNCTIONALITY
@@ -6,14 +18,14 @@
 const quoteForm = document.getElementById("quoteForm");
 const quotesGrid = document.getElementById("quotesGrid");
 
-let quotes = JSON.parse(localStorage.getItem("chapterQuotes")) || [];
+let quotes = JSON.parse(localStorage.getItem(userStorageKey("chapterQuotes"))) || [];
 let currentFilter = "all";
 
 
 // SAVE QUOTES TO LOCAL STORAGE
 
 function saveQuotes() {
-    localStorage.setItem("chapterQuotes", JSON.stringify(quotes));
+    localStorage.setItem(userStorageKey("chapterQuotes"), JSON.stringify(quotes));
 }
 
 
@@ -237,3 +249,5 @@ function editQuote(id) {
     saveQuotes();
     displayQuotes();
 }
+
+});
