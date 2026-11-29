@@ -424,7 +424,7 @@ main {
 
 /* READING PROGRESS CONTROLS */
 
-#currentPageInput {
+#currentPageInput, .current-page-input {
     display: block;
     width: 100px;
     padding: 10px;
@@ -437,7 +437,7 @@ main {
     font-family: var(--body-font);
 }
 
-#updateProgressBtn {
+#updateProgressBtn, .update-progress-btn {
     background-color: #A46F80;
     color: white;
     border: none;
@@ -447,7 +447,7 @@ main {
     transition: 0.3s;
 }
 
-#updateProgressBtn:hover {
+#updateProgressBtn:hover, .update-progress-btn:hover {
     background-color: #80666B;
     transform: translateY(-2px);
 }
@@ -2063,5 +2063,191 @@ body:has(.welcome-banner) main>h2+p {
 
     .footer-note {
         grid-column: span 2;
+    }
+}
+
+.home-empty-message {
+    text-align: center;
+    padding: 24px;
+    opacity: 0.8;
+}
+
+/* =========================================
+   RESPONSIVE: CURRENTLY READING, JOURNAL,
+   FEATURED QUOTE, EMPTY MESSAGES
+   ========================================= */
+
+/* Empty messages span the whole row instead of one grid cell */
+.home-empty-message {
+    grid-column: 1 / -1;
+    width: 100%;
+    overflow-wrap: anywhere;
+}
+
+/* Several "Currently Reading" cards stack with space between them */
+#currentlyReadingContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.reading-card {
+    box-sizing: border-box;
+}
+
+.currently-book-cover {
+    flex-shrink: 0;
+    max-width: 100%;
+}
+
+.book-info {
+    min-width: 0;
+}
+
+.book-info h3,
+.book-info p,
+.journal-card h3,
+.journal-card p,
+.journal-book,
+.featured-quote blockquote,
+.quote-book {
+    overflow-wrap: anywhere;
+}
+
+/* Journal: 3 columns -> 2 -> 1 */
+.journal-container {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 1050px) {
+    .journal-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 800px) {
+    .journal-container {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .reading-card {
+        padding: 24px;
+        gap: 25px;
+    }
+
+    .book-info h3 {
+        font-size: 26px;
+    }
+}
+
+/* Featured quote scales with the screen */
+.featured-quote blockquote {
+    font-size: clamp(18px, 4.5vw, 34px);
+    line-height: 1.5;
+}
+
+@media (max-width: 550px) {
+    .reading-card {
+        padding: 20px;
+        align-items: stretch;
+    }
+
+    .currently-book-cover {
+        width: 120px;
+        height: 180px;
+        align-self: center;
+    }
+
+    .book-info {
+        width: 100%;
+    }
+
+    .book-info h3 {
+        font-size: 24px;
+    }
+
+    .current-page-input {
+        width: 100%;
+        max-width: 160px;
+        box-sizing: border-box;
+    }
+
+    .update-progress-btn {
+        width: 100%;
+        padding: 14px 18px;
+    }
+
+    .journal-card {
+        padding: 22px;
+    }
+
+    .featured-quote {
+        padding: 45px 22px;
+    }
+
+    .featured-quote::before,
+    .featured-quote::after {
+        font-size: 38px;
+    }
+
+    .featured-quote::before {
+        top: 10px;
+        left: 14px;
+    }
+
+    .featured-quote::after {
+        bottom: 10px;
+        right: 14px;
+    }
+
+    .home-empty-message {
+        padding: 18px 8px;
+        font-size: 14px;
+    }
+}
+
+
+/* =================================
+   CHAPTER & CO. — PAGE POSITIONING
+================================= */
+
+/* Keep all main page content beside the sidebar */
+main,
+.library-page,
+.profile-page,
+.signup-page,
+.login-page,
+.discover-page {
+    margin-left: 250px;
+    min-width: 0;
+}
+
+/* Prevent content from exceeding available space */
+main,
+.library-page,
+.profile-page,
+.signup-page,
+.login-page,
+.discover-page {
+    width: auto;
+    max-width: none;
+}
+
+/* Footer aligns with the main content */
+.site-footer {
+    margin-left: 250px;
+}
+
+/* Tablet and mobile positioning will be
+   adjusted when we build mobile navigation */
+@media (max-width: 800px) {
+    main,
+    .library-page,
+    .profile-page,
+    .signup-page,
+    .login-page,
+    .discover-page,
+    .site-footer {
+        margin-left: 0;
     }
 }

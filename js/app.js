@@ -71,48 +71,222 @@ onAuthStateChanged(auth, (user) => {
     updateHomepageStats();
 
 
-    // UPDATE READING PROGRESS
+    // CURRENTLY READING (built from the Library, per book)
 
-    // Keep the progress for this signed-in user in LocalStorage.
-    const progressStorageKey = userStorageKey("chapterReadingProgress");
-    const totalPages = 500; // Matches the sample book shown on the homepage.
-    const currentPageInput = document.getElementById("currentPageInput");
-    const progressText = document.getElementById("progressText");
-    const progressFill = document.querySelector(".progress-fill");
-    const progressPercentage = document.getElementById("progressPercentage");
-    const updateButton = document.getElementById("updateProgressBtn");
+    function renderCurrentlyReading() {
+        const container = document.getElementById("currentlyReadingContainer");
 
-    function renderReadingProgress(page) {
-        const percentage = Math.round((page / totalPages) * 100);
+        if (!container) return;
 
-        if (currentPageInput) currentPageInput.value = page;
-        if (progressText) progressText.textContent = `Page ${page} of ${totalPages}`;
-        if (progressFill) progressFill.style.width = percentage + "%";
-        if (progressPercentage) progressPercentage.textContent = percentage + "% completed";
-    }
+        const books = JSON.parse(
+            localStorage.getItem(userStorageKey("chapterBooks"))
+        ) || [];
 
-    if (currentPageInput && progressText && progressFill && updateButton) {
-        const savedProgress = Number(localStorage.getItem(progressStorageKey));
-        const initialPage = Number.isInteger(savedProgress) &&
-            savedProgress >= 0 && savedProgress <= totalPages
-            ? savedProgress
-            : Number(currentPageInput.value) || 0;
+        container.innerHTML = "";
 
-        renderReadingProgress(initialPage);
+        const reading = books
+            .map((book, index) => ({ book, index }))
+            .filter(item => item.book.status === "Currently Reading");
 
-        updateButton.addEventListener("click", function () {
-            const currentPage = Number(currentPageInput.value);
+        if (reading.length === 0) {
+            const empty = document.createElement("p");
+            empty.classList.add("home-empty-message");
+            empty.textContent =
+                "Nothing in progress yet. Set a book to \"Currently Reading\" in your Library ♡";
+            container.appendChild(empty);
+            return;
+        }
 
-            if (!Number.isInteger(currentPage) ||
-                currentPage < 0 || currentPage > totalPages) {
-                alert(`Please enter a whole number between 0 and ${totalPages}.`);
+        reading.forEach(function ({ book, index }) {
+            const totalPages = Number(book.pages) || 0;
+            const savedPage = Number(book.currentPage) || 0;
+            const currentPage = totalPages
+                ? Math.min(savedPage, totalPages)
+                : savedPage;
+
+            const card = document.createElement("div");
+            card.classList.add("reading-card");
+
+            if (book.cover) {
+                const cover = document.createElement("img");
+                cover.src = book.cover;
+                cover.alt = book.title + " book cover";
+                cover.classList.add("currently-book-cover");
+                card.appendChild(cover);
+            }
+
+            const info = document.createElement("div");
+            info.classList.add("book-info");
+
+            const title = document.createElement("h3");
+            title.textContent = book.title;
+
+            const author = document.createElement("p");
+            author.textContent = book.author ? "by " + book.author : "Unknown author";
+
+            info.append(title, author);
+
+            if (!totalPages) {
+                const note = document.createElement("p");
+                note.classList.add("progress-text");
+                note.textContent =
+                    "Add this book's total pages in your Library to track progress.";
+                info.appendChild(note);
+                card.appendChild(info);
+                container.appendChild(card);
                 return;
             }
 
-            localStorage.setItem(progressStorageKey, String(currentPage));
-            renderReadingProgress(currentPage);
+            const percentage = Math.round((currentPage / totalPages) * 100);
+
+            const progressText = document.createElement("p");
+            progressText.classList.add("progress-text");
+            progressText.textContent = `Page ${currentPage} of ${totalPages}`;
+
+            const label = document.createElement("label");
+            label.textContent = "Current page:";
+
+            const input = document.createElement("input");
+            input.type = "number";
+            input.min = 0;
+            input.max = totalPages;
+            input.value = currentPage;
+            input.classList.add("current-page-input");
+
+            const button = document.createElement("button");
+            button.classList.add("update-progress-btn");
+            button.textContent = "Update Progress ♡";
+
+            button.addEventListener("click", function () {
+                const page = Number(input.value);
+
+                if (!Number.isInteger(page) || page < 0 || page > totalPages) {
+                    alert(`Please enter a whole number between 0 and ${totalPages}.`);
+                    return;
+                }
+
+                const stored = JSON.parse(
+                    localStorage.getItem(userStorageKey("chapterBooks"))
+                ) || [];
+
+                if (!stored[index]) return;
+
+                stored[index].currentPage = page;
+
+                localStorage.setItem(
+                    userStorageKey("chapterBooks"),
+                    JSON.stringify(stored)
+                );
+
+                renderCurrentlyReading();
+            });
+
+            const bar = document.createElement("div");
+            bar.classList.add("progress-bar");
+
+            const fill = document.createElement("div");
+            fill.classList.add("progress-fill");
+            fill.style.width = percentage + "%";
+            bar.appendChild(fill);
+
+            const percentText = document.createElement("p");
+            percentText.textContent = percentage + "% completed";
+
+            info.append(progressText, label, input, button, bar, percentText);
+            card.appendChild(info);
+            container.appendChild(card);
         });
     }
+
+    renderCurrentlyReading();
+
+
+    // HOMEPAGE LATEST JOURNAL ENTRIES
+
+    function renderRecentJournal() {
+        const container = document.getElementById("recentJournalContainer");
+
+        if (!container) return;
+
+        const entries = JSON.parse(
+            localStorage.getItem(userStorageKey("chapterJournal"))
+        ) || [];
+
+        container.innerHTML = "";
+
+        if (entries.length === 0) {
+            const empty = document.createElement("p");
+            empty.classList.add("home-empty-message");
+            empty.textContent =
+                "No journal entries yet. Your first reading thought will appear here ♡";
+            container.appendChild(empty);
+            return;
+        }
+
+        entries.slice(0, 3).forEach(function (entry) {
+            const card = document.createElement("div");
+            card.classList.add("journal-card");
+
+            const date = document.createElement("span");
+            date.classList.add("journal-date");
+            date.textContent = entry.date || "";
+
+            const title = document.createElement("h3");
+            title.textContent = entry.title;
+
+            const text = document.createElement("p");
+            const content = entry.content || "";
+            text.textContent = content.length > 140
+                ? content.slice(0, 140).trim() + "…"
+                : content;
+
+            card.append(date, title, text);
+
+            if (entry.book) {
+                const book = document.createElement("span");
+                book.classList.add("journal-book");
+                book.textContent = "♡ " + entry.book;
+                card.appendChild(book);
+            }
+
+            container.appendChild(card);
+        });
+    }
+
+    renderRecentJournal();
+
+
+    // HOMEPAGE FEATURED QUOTE (one of your saved quotes, changes daily)
+
+    function renderFeaturedQuote() {
+        const textElement = document.getElementById("featuredQuoteText");
+        const sourceElement = document.getElementById("featuredQuoteSource");
+
+        if (!textElement || !sourceElement) return;
+
+        const quotes = JSON.parse(
+            localStorage.getItem(userStorageKey("chapterQuotes"))
+        ) || [];
+
+        if (quotes.length === 0) {
+            textElement.textContent =
+                "Save a quote and it will be featured here ♡";
+            sourceElement.textContent = "";
+            return;
+        }
+
+        const favourites = quotes.filter(quote => quote.favourite);
+        const pool = favourites.length ? favourites : quotes;
+        const dayNumber = Math.floor(Date.now() / 86400000);
+        const quote = pool[dayNumber % pool.length];
+
+        textElement.textContent = "\u201C" + quote.text + "\u201D";
+        sourceElement.textContent =
+            "— " + quote.book + (quote.author ? ", " + quote.author : "");
+    }
+
+    renderFeaturedQuote();
+
 
     // HOMEPAGE RECENTLY ADDED BOOKS
 

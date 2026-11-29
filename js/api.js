@@ -17,3 +17,4 @@ async function searchBooks(query) {
 
     return data.items || [];
 }
+

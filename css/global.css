@@ -57,3 +57,115 @@ a {
     text-decoration: none;
     color: inherit;
 }
+
+/* =================================
+   GLOBAL RESPONSIVE FOUNDATION
+================================= */
+
+/* Prevent unwanted horizontal scrolling */
+html {
+    width: 100%;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Responsive images */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Better form controls */
+input,
+textarea,
+select,
+button {
+    max-width: 100%;
+    font: inherit;
+}
+
+input,
+textarea,
+select {
+    min-width: 0;
+}
+
+/* Prevent long text from breaking layouts */
+h1,
+h2,
+h3,
+p,
+a {
+    overflow-wrap: break-word;
+}
+
+/* Responsive headings */
+h1 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+}
+
+h2 {
+    font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+}
+
+h3 {
+    font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+    body {
+        font-size: 15px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    body {
+        font-size: 14px;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+        font-size: 14px;
+    }
+
+    button {
+        min-height: 42px;
+    }
+}
+/* Prevent layout elements from overflowing */
+html,
+body {
+    max-width: 100%;
+}
+
+body {
+    min-width: 0;
+}
+
+/* Allow flex and grid children to shrink */
+main,
+section,
+header,
+nav,
+.page-container,
+.card-grid,
+.card {
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* Keep icons and images within their containers */
+svg,
+img {
+    max-width: 100%;
+}

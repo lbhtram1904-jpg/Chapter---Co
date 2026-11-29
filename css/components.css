@@ -1,0 +1,327 @@
+
+/* =================================
+   CHAPTER & CO. — SHARED COMPONENTS
+================================= */
+
+/* Main content containers */
+.page-container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 35px;
+}
+
+/* Reusable card grids */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+/* Reusable cards */
+.card {
+    min-width: 0;
+    padding: 24px;
+    background: #FFFFFF;
+    border: 1px solid var(--blush);
+    border-radius: 18px;
+    box-shadow: 0 4px 15px rgba(96, 67, 74, 0.05);
+}
+
+/* Buttons */
+.primary-button {
+    padding: 11px 20px;
+    border: none;
+    border-radius: 12px;
+    background: var(--vintage-rose);
+    color: white;
+    transition: 0.2s ease;
+}
+
+.primary-button:hover {
+    background: var(--brown);
+}
+
+.secondary-button {
+    padding: 11px 20px;
+    border: 1px solid var(--rose);
+    border-radius: 12px;
+    background: var(--blush);
+    color: var(--brown);
+}
+
+/* Forms */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--rose);
+    border-radius: 10px;
+    background: white;
+    color: var(--brown);
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .page-container {
+        padding: 25px;
+    }
+
+    .card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .page-container {
+        padding: 18px;
+    }
+
+    .card-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .primary-button,
+    .secondary-button {
+        width: 100%;
+    }
+}
+/* Responsive layout protection */
+.card-grid {
+    width: 100%;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
+
+/* Prevent buttons and their contents from overflowing */
+button {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+/* Make containers adapt to available space */
+.page-container {
+    width: min(100%, 1400px);
+}
+
+/* =========================================
+   CHAPTER & CO. — COMPLETE RESPONSIVE FIX
+========================================= */
+
+/* Prevent horizontal overflow */
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* DESKTOP SIDEBAR */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 250px;
+    height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    z-index: 1000;
+}
+
+/* DESKTOP PAGE CONTENT */
+main,
+.library-page,
+.profile-page,
+.signup-page,
+.login-page,
+.discover-page {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    max-width: none;
+    min-width: 0;
+    padding: 35px;
+}
+
+/* Homepage */
+body:has(.welcome-banner) main {
+    width: calc(100% - 250px);
+    max-width: none;
+    padding: 45px;
+}
+
+/* Footer */
+.site-footer {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+}
+
+/* Allow grid items to shrink */
+.stats-container,
+.books-container,
+.journal-container,
+.actions-container,
+#bookCollection,
+.card-grid,
+.book-grid,
+.genre-grid,
+.author-grid {
+    min-width: 0;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+}
+
+/* Prevent cards from stretching the page */
+.stat-card,
+.book-card,
+.journal-card,
+.action-card,
+.discover-book-card,
+.reading-card,
+.card {
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* Flexible reading card */
+.reading-card {
+    width: 100%;
+    flex-wrap: wrap;
+}
+
+.book-info {
+    min-width: 0;
+    flex: 1 1 180px;
+}
+
+/* Keep images and icons inside their containers */
+img,
+svg {
+    max-width: 100%;
+}
+
+.stat-icon,
+.action-card span,
+.author-icon,
+.quote-decoration,
+.welcome-decoration {
+    max-width: 100%;
+}
+
+/* Prevent long text from expanding cards */
+h1,
+h2,
+h3,
+p,
+a,
+span,
+blockquote {
+    overflow-wrap: anywhere;
+}
+
+/* TABLET AND SMALLER WINDOWS */
+@media (max-width: 800px) {
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 20px;
+    }
+
+    .logo {
+        margin-bottom: 15px;
+    }
+
+    .sidebar a {
+        display: inline-block;
+        margin: 3px;
+    }
+
+    main,
+    .library-page,
+    .profile-page,
+    .signup-page,
+    .login-page,
+    .discover-page,
+    body:has(.welcome-banner) main {
+        margin-left: 0;
+        width: 100%;
+        padding: 25px;
+    }
+
+    .site-footer {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .stats-container,
+    .books-container,
+    .journal-container,
+    .actions-container,
+    #bookCollection {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* PHONE SIZES */
+@media (max-width: 550px) {
+
+    main,
+    .library-page,
+    .profile-page,
+    .signup-page,
+    .login-page,
+    .discover-page {
+        padding: 18px;
+    }
+
+    .stats-container,
+    .books-container,
+    .journal-container,
+    .actions-container,
+    #bookCollection {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .reading-card {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .currently-book-cover {
+        align-self: center;
+    }
+
+    .welcome-banner {
+        padding: 25px;
+    }
+
+    .section-heading {
+        flex-wrap: wrap;
+    }
+
+    .footer-content {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
