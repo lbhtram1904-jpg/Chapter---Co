@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Chapter AI Test</title>
+    <link rel="stylesheet" href="../css/chatbot.css">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/home.css">
+    <link rel="stylesheet" href="../css/components.css">
+
+</head>
+
+<body>
+    <h1>Chapter AI Connection Test</h1>
+
+    <input type="text" id="message" placeholder="Say hello to Chapter AI...">
+
+    <button id="sendBtn">Send</button>
+
+    <p id="status">Ready to test!</p>
+    <div id="reply"></div>
+
+    <script type="module">
+        import { askChapterAI } from "../js/chatbox.js";
+
+        const button = document.getElementById("sendBtn");
+        const message = document.getElementById("message");
+        const status = document.getElementById("status");
+        const reply = document.getElementById("reply");
+
+        button.addEventListener("click", async () => {
+            status.textContent = "Chapter AI is thinking...";
+            reply.textContent = "";
+
+            try {
+                const answer = await askChapterAI(message.value);
+                status.textContent = "Connected successfully!";
+                reply.textContent = answer;
+            } catch (error) {
+                status.textContent = "Connection failed!";
+                reply.textContent = error.message;
+                console.error(error);
+            }
+        });
+    </script>
+
+    <script type="module" src="../js/chatbot-ui.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,265 @@
+/* =========================================
+   CHAPTER & CO. — CHAPTER AI
+========================================= */
+
+#chapter-ai-widget {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 9999;
+    font-family: var(--body-font);
+}
+
+/* Floating button */
+
+#chapter-ai-toggle {
+    width: 64px;
+    height: 64px;
+    border: 2px solid var(--cream);
+    border-radius: 50%;
+    background: var(--vintage-rose);
+    color: white;
+    font-size: 27px;
+    box-shadow: 0 5px 20px rgba(96, 67, 74, 0.22);
+    transition: 0.25s ease;
+}
+
+#chapter-ai-toggle:hover {
+    transform: translateY(-4px);
+    background: var(--brown);
+}
+
+/* Chat window */
+
+#chapter-ai-window {
+    position: absolute;
+    right: 0;
+    bottom: 80px;
+    width: 360px;
+    height: 510px;
+    max-height: calc(100vh - 120px);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--cream);
+    border: 1px solid var(--rose);
+    border-radius: 20px;
+    box-shadow: 0 10px 35px rgba(96, 67, 74, 0.2);
+}
+
+#chapter-ai-window.open {
+    display: flex;
+}
+
+/* Header */
+
+.chapter-ai-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 17px;
+    background: var(--blush);
+    border-bottom: 1px solid var(--rose);
+}
+
+.chapter-ai-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.chapter-ai-heading h3 {
+    font-size: 25px;
+}
+
+.chapter-ai-heading span {
+    color: var(--mauve);
+    font-size: 11px;
+}
+
+.chapter-ai-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.chapter-ai-actions button {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    background: var(--cream);
+    color: var(--brown);
+    font-size: 17px;
+}
+
+/* Messages */
+
+#chapter-ai-messages {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 17px;
+    overflow-y: auto;
+}
+
+.chapter-ai-message {
+    max-width: 85%;
+    padding: 11px 14px;
+    border-radius: 15px;
+    font-size: 12px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.chapter-ai-message.bot {
+    align-self: flex-start;
+    background: var(--lilac);
+    color: var(--brown);
+    border-bottom-left-radius: 4px;
+}
+
+.chapter-ai-message.user {
+    align-self: flex-end;
+    background: var(--vintage-rose);
+    color: white;
+    border-bottom-right-radius: 4px;
+}
+
+.chapter-ai-message.error {
+    background: #f8dddd;
+    color: #8b3434;
+}
+
+/* Input area */
+
+.chapter-ai-input-area {
+    display: flex;
+    gap: 8px;
+    padding: 13px;
+    background: white;
+    border-top: 1px solid var(--rose);
+}
+
+#chapter-ai-input {
+    flex: 1;
+    width: 0;
+    padding: 11px 13px;
+    border: 1px solid var(--rose);
+    border-radius: 20px;
+    outline: none;
+    background: var(--cream);
+    color: var(--brown);
+    font-size: 12px;
+}
+
+#chapter-ai-input:focus {
+    border-color: var(--vintage-rose);
+}
+
+#chapter-ai-send {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 50%;
+    background: var(--vintage-rose);
+    color: white;
+    font-size: 17px;
+}
+
+#chapter-ai-send:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+    #chapter-ai-widget {
+        right: 15px;
+        bottom: 15px;
+    }
+
+    #chapter-ai-window {
+        position: absolute;
+        right: 0;
+        bottom: 80px;
+
+        width: 360px !important;
+        min-width: 360px;
+        max-width: calc(100vw - 40px);
+
+        height: 510px;
+        max-height: calc(100vh - 120px);
+
+        display: none;
+        flex-direction: column;
+        overflow: hidden;
+
+        background: var(--cream);
+        border: 1px solid var(--rose);
+        border-radius: 20px;
+
+        box-shadow: 0 10px 35px rgba(96, 67, 74, 0.2);
+    }
+
+    #chapter-ai-toggle {
+        width: 58px;
+        height: 58px;
+    }
+}
+.chapter-ai-header {
+    flex-shrink: 0;
+    min-width: 0;
+}
+
+#chapter-ai-messages {
+    min-width: 0;
+    width: 100%;
+}
+
+.chapter-ai-input-area {
+    flex-shrink: 0;
+    width: 100%;
+    min-width: 0;
+}
+
+#chapter-ai-window.open {
+    display: flex;
+}
+/* =========================================
+   CHAPTER AI — DESKTOP WIDTH FIX
+========================================= */
+
+@media (min-width: 481px) {
+
+    #chapter-ai-widget {
+        width: 64px !important;
+        min-width: 64px !important;
+    }
+
+    #chapter-ai-window {
+        width: 360px !important;
+        min-width: 360px !important;
+        max-width: 360px !important;
+
+        position: absolute !important;
+        right: 0 !important;
+        bottom: 80px !important;
+
+        box-sizing: border-box !important;
+    }
+
+    #chapter-ai-window.open {
+        display: flex !important;
+    }
+
+    .chapter-ai-header,
+    #chapter-ai-messages,
+    .chapter-ai-input-area {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}

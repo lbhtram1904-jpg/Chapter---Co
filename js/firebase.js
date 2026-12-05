@@ -1,5 +1,3 @@
-
-
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 
 import {
@@ -9,7 +7,6 @@ import {
     signOut
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
-// Firebase AI Logic
 import {
     getAI,
     getGenerativeModel,
@@ -28,19 +25,24 @@ const firebaseConfig = {
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
 
-// Authentication
+// Initialize Authentication
 const auth = getAuth(app);
 
-// Initialize Firebase AI Logic
+// Initialize Gemini through Firebase AI Logic
 const ai = getAI(app, {
     backend: new GoogleAIBackend()
+});
+
+// Create Gemini model
+const model = getGenerativeModel(ai, {
+    model: "gemini-4-hydrogen"
 });
 
 export {
     app,
     auth,
     ai,
-    getGenerativeModel,
+    model,
     createUserWithEmailAndPassword,
     signInWithEmailAndPassword,
     signOut
