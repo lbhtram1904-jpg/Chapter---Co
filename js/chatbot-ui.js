@@ -1,8 +1,5 @@
 
-import {
-    askChapterAI,
-    resetChapterAI
-} from "./chatbot.js";
+import { askChapterAI, resetChapterAI } from "../js/chatbot.js";
 
 
 // =========================================
